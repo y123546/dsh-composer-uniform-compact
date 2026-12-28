@@ -1,0 +1,6 @@
+# dsh-composer-uniform-compact
+# 输入框底栏在宽度不足时统一收缩：所有控件一起变成纯图标，
+# 不再只有模型选择器和搜索引擎切换器单独变小。
+- insert:
+    - id: composer-uniform-compact
+      name: dsh-composer-uniform-compact
