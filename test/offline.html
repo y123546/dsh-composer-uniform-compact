@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>dsh-composer-uniform-compact 离线测试</title>
+<!--
+  复刻宿主底栏的真实 DOM 结构（类名用真实后缀，CSS module 哈希用 5 个字母复刻）
+  + 注入本插件的 CSS/JS，在多种宽度下验证：
+    1) 宽时全部文字正常、不收缩
+    2) 窄时收成纯图标，且不溢出、不被压扁
+    3) 发送按钮永远在卡片内
+-->
+<style>
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", system-ui, sans-serif; background: #f4f4f6; }
+  .GRgSLq_card {
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    margin: 8px auto;
+    width: 100%;
+    max-width: calc(640px + 32px);
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .GRgSLq_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px 8px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .GRgSLq_tools, .GRgSLq_trailing, .GRgSLq_modes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .GRgSLq_trailing { flex: none; margin-left: auto; }
+  .GRgSLq_add {
+    display: grid; place-items: center; flex: none;
+    width: 32px; height: 32px; border: none; border-radius: 999px;
+    background: #f0f0f2; color: #333; cursor: pointer; font-size: 20px;
+  }
+  .GRgSLq_primary {
+    display: grid; place-items: center; flex: none;
+    width: 32px; height: 32px; border: none; border-radius: 999px;
+    background: #2f6fed; color: #fff; cursor: pointer;
+  }
+  /* 宿主 PermissionSelect（真实类名 _86kJGG_*） */
+  ._86kJGG_trigger {
+    display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+    max-width: 220px; height: 28px; padding: 0 4px 0 12px;
+    border: none; border-radius: 8px; background: transparent;
+    color: #52525b; font-size: 13px; line-height: 20px; font-weight: 500; cursor: pointer;
+  }
+  ._86kJGG_triggerIcon { display: inline-flex; flex: 0 0 auto; }
+  ._86kJGG_triggerLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  ._86kJGG_chevron { display: inline-flex; flex: 0 0 auto; color: #9aa; }
+
+  /* 宿主 ModelSelect（真实类名 _0rkG_*） */
+  ._9r0rkG_root { position: relative; min-width: 0; }
+  ._9r0rkG_trigger {
+    display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 360px;
+    height: 28px; padding: 0 4px 0 8px; border: none; border-radius: 8px;
+    background: transparent; color: #52525b; font-size: 13px; line-height: 20px; cursor: pointer;
+  }
+  ._9r0rkG_triggerLabel, ._9r0rkG_triggerCaption {
+    display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  ._9r0rkG_triggerIcon { display: none; flex: 0 0 auto; }
+
+  /* 插件控件 */
+  .vr-vision-toggle {
+    display: inline-flex; align-items: center; gap: 4px; height: 28px;
+    padding: 0 8px; border: none; background: transparent; color: #52525b;
+    font-size: 13px; cursor: pointer;
+  }
+  .dsh-sa-chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 26px;
+    padding: 0 9px; border-radius: 7px; border: 1px solid #ddd;
+    background: transparent; color: #52525b; font-size: 12px; cursor: pointer;
+  }
+  .dsh-sa-dot { width: 6px; height: 6px; border-radius: 50%; background: #4caf50; display: inline-block; }
+  .ddp-ctog {
+    display: inline-flex; align-items: center; gap: 4px; height: 28px;
+    padding: 0 8px; border: none; background: transparent; color: #52525b;
+    font-size: 12px; cursor: pointer;
+  }
+  .ddp-ctog .dot { width: 6px; height: 6px; border-radius: 50%; background: #aaa; display: inline-block; }
+  .ch-composer-btn {
+    display: inline-flex; align-items: center; gap: 2px; height: 28px;
+    padding: 0 4px; border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: #52525b; font-size: 12px; cursor: pointer; white-space: nowrap;
+  }
+  ._vr-theme-csTrigger {
+    display: inline-flex; align-items: center; gap: 5px; height: 28px;
+    padding: 0 6px 0 8px; border: none; background: transparent;
+    color: #52525b; font-size: 12px; cursor: pointer;
+  }
+  .dshfs-csLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vr-vision-toggle > span:last-child, .ddp-ctog > span:last-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<script>
+  /* 插件本体：把 F:\Deepseek\dsh-composer-uniform-compact\lib\client.js 的 CSS 与逻辑内联到这里 */
+  /* 由测试脚本注入（见下面的 __CUC_PLUGIN__） */
+</script>
+</body>
+</html>
